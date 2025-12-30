@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout – ElectroMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">⚡ ElectroMart</div>
+</header>
+
+<section class="checkout">
+  <h2>Secure Checkout</h2>
+
+  <div id="checkoutItems"></div>
+
+  <h3>Total Payable: ₹<span id="checkoutTotal">0</span></h3>
+
+  <button class="place-order">Place Order</button>
+</section>
+
+<script>
+  const PRODUCTS = JSON.parse(localStorage.getItem("products")) || [];
+  const cart = JSON.parse(localStorage.getItem("cart")) || {};
+  const itemsEl = document.getElementById("checkoutItems");
+  const totalEl = document.getElementById("checkoutTotal");
+
+  let total = 0;
+
+  for (let id in cart) {
+    const p = PRODUCTS.find(x => x.id == id);
+    const qty = cart[id];
+    total += p.price * qty;
+
+    itemsEl.innerHTML += `
+      <div class="cart-item">
+        <span>${p.name} × ${qty}</span>
+        <strong>₹${p.price * qty}</strong>
+      </div>
+    `;
+  }
+
+  totalEl.innerText = total;
+
+  document.querySelector(".place-order").onclick = () => {
+    alert("✅ Order placed successfully! Thank you for shopping with ElectroMart.");
+    localStorage.removeItem("cart");
+    window.location.href = "index.html";
+  };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectroMart Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">⚡ ElectroMart</div>
+  <input id="search" placeholder="Search electronics & gadgets..." />
+  <button id="cartBtn">🛒 <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+  <h1>Smart Gadgets for a <span>Smarter Life</span></h1>
+  <p>Mobiles • Laptops • Accessories • Audio</p>
+</section>
+
+<section class="filters">
+  <button onclick="filter('all')">All</button>
+  <button onclick="filter('mobiles')">Mobiles</button>
+  <button onclick="filter('laptops')">Laptops</button>
+  <button onclick="filter('audio')">Audio</button>
+  <button onclick="filter('accessories')">Accessories</button>
+</section>
+
+<section id="products" class="products"></section>
+
+<!-- CART -->
+<aside class="cart" id="cart">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <div class="cart-footer">
+    <strong>Total: ₹<span id="total">0</span></strong>
+    <button onclick="toggleCart()">Close</button>
+    <a href="checkout.html">
+      <button>Proceed to Checkout</button>
+    </a>
+  </div>
+</aside>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
